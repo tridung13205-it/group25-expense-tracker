@@ -73,6 +73,21 @@ cd backend
 python -m pytest -q
 ```
 
+## API
+
+Base URL local: `http://localhost:8000`
+
+| Method | Path | Công dụng |
+|---|---|---|
+| GET | `/health` | Kiểm tra API còn sống |
+| GET | `/api/members` | Danh sách thành viên |
+| POST | `/api/members` | Thêm thành viên |
+| GET | `/api/expenses` | Danh sách khoản chi (lọc `?category=`) |
+| POST | `/api/expenses` | Thêm khoản chi |
+| GET | `/api/expenses/summary` | Tổng hợp theo danh mục và thành viên |
+
+Xem chi tiết tại `docs/api-contract.md` hoặc Swagger <http://localhost:8000/docs>.
+
 ## Quy ước commit
 
 Dạng `loại(phạm vi): mô tả ngắn bằng tiếng Việt`, ví dụ:

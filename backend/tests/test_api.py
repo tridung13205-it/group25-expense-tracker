@@ -83,3 +83,43 @@ def test_expense_unknown_member(client):
         json={"title": "Mồ côi", "amount": 10000, "member_id": 999999},
     )
     assert response.status_code == 404
+
+
+def test_expense_summary(client, member_id):
+    client.post(
+        "/api/expenses",
+        json={"title": "Cà phê", "amount": 30000, "category": "Ăn uống", "member_id": member_id},
+    )
+    client.post(
+        "/api/expenses",
+        json={"title": "Gửi xe", "amount": 5000, "category": "Di chuyển", "member_id": member_id},
+    )
+
+    expenses = client.get("/api/expenses").json()
+    response = client.get("/api/expenses/summary")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["count"] == len(expenses)
+    assert body["total"] == sum(item["amount"] for item in expenses)
+
+    expected_by_category = {}
+    for item in expenses:
+        bucket = expected_by_category.setdefault(item["category"], {"total": 0, "count": 0})
+        bucket["total"] += item["amount"]
+        bucket["count"] += 1
+    for row in body["by_category"]:
+        assert row["total"] == expected_by_category[row["category"]]["total"]
+        assert row["count"] == expected_by_category[row["category"]]["count"]
+
+    totals = [row["total"] for row in body["by_category"]]
+    assert totals == sorted(totals, reverse=True)
+
+    expected_by_member = {}
+    for item in expenses:
+        bucket = expected_by_member.setdefault(item["member_id"], {"total": 0, "count": 0})
+        bucket["total"] += item["amount"]
+        bucket["count"] += 1
+    for row in body["by_member"]:
+        assert row["total"] == expected_by_member[row["member_id"]]["total"]
+        assert row["count"] == expected_by_member[row["member_id"]]["count"]

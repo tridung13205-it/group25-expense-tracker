@@ -32,7 +32,34 @@ Mã lỗi:
 
 ## 4. Tổng hợp
 
-_Chưa triển khai._ Backend sẽ bổ sung `GET /api/expenses/summary` tại đây.
+| Method | Path | Mô tả | Body | Phản hồi |
+|---|---|---|---|---|
+| GET | `/api/expenses/summary` | Tổng hợp toàn bộ khoản chi | — | `{total, count, by_category, by_member}` |
+
+Trong đó:
+
+- `total`: tổng số tiền của tất cả khoản chi.
+- `count`: tổng số khoản chi.
+- `by_category`: mảng `{category, total, count}`, sắp xếp giảm dần theo `total`.
+- `by_member`: mảng `{member_id, member_name, total, count}`, sắp xếp giảm dần theo `total`.
+
+Ví dụ:
+
+```json
+{
+  "total": 70000,
+  "count": 2,
+  "by_category": [
+    {"category": "Ăn uống", "total": 50000, "count": 1},
+    {"category": "Di chuyển", "total": 20000, "count": 1}
+  ],
+  "by_member": [
+    {"member_id": 1, "member_name": "An", "total": 70000, "count": 2}
+  ]
+}
+```
+
+Khi chưa có khoản chi: `total = 0`, `count = 0`, hai mảng rỗng.
 
 ## 5. Ghi chú giao diện
 

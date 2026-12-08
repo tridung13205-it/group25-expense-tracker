@@ -50,3 +50,35 @@ def create_expense(payload: ExpenseCreate) -> dict:
             EXPENSE_SELECT + " WHERE e.id = ?", (cursor.lastrowid,)
         ).fetchone()
     return dict(row)
+
+
+@router.get("/summary")
+def expense_summary() -> dict:
+    with db() as conn:
+        totals = conn.execute(
+            "SELECT COALESCE(SUM(amount), 0) AS total, COUNT(*) AS count FROM expenses"
+        ).fetchone()
+        by_category = conn.execute(
+            """
+            SELECT category, SUM(amount) AS total, COUNT(*) AS count
+            FROM expenses
+            GROUP BY category
+            ORDER BY total DESC, category
+            """
+        ).fetchall()
+        by_member = conn.execute(
+            """
+            SELECT e.member_id, m.name AS member_name,
+                   SUM(e.amount) AS total, COUNT(*) AS count
+            FROM expenses e
+            JOIN members m ON m.id = e.member_id
+            GROUP BY e.member_id, m.name
+            ORDER BY total DESC, member_name
+            """
+        ).fetchall()
+    return {
+        "total": float(totals["total"]),
+        "count": int(totals["count"]),
+        "by_category": [dict(row) for row in by_category],
+        "by_member": [dict(row) for row in by_member],
+    }
