@@ -103,6 +103,7 @@ Base URL local: `http://localhost:8000`
 | GET | `/health` | Kiểm tra API còn sống |
 | GET | `/api/members` | Danh sách thành viên |
 | POST | `/api/members` | Thêm thành viên |
+| DELETE | `/api/members/{id}` | Xóa thành viên (kèm các khoản chi của họ) |
 | GET | `/api/expenses` | Danh sách khoản chi (lọc `?category=`) |
 | POST | `/api/expenses` | Thêm khoản chi |
 | GET | `/api/expenses/summary` | Tổng hợp theo danh mục và thành viên |
