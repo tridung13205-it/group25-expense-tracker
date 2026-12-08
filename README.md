@@ -8,9 +8,9 @@ Mục đích của repo: tạo ra lịch sử commit thật của 3 thành viên
 
 | Vai trò | Họ tên | GitHub |
 |---|---|---|
-| Backend / API | _cập nhật_ | `@_cập nhật_` |
-| Frontend | _cập nhật_ | `@_cập nhật_` |
-| Tài liệu / Kiểm thử | _cập nhật_ | `@_cập nhật_` |
+| Backend / API (trưởng nhóm) | Nguyễn Võ Trí Dũng | `@tridung13205-it` |
+| Frontend | Lê Quốc Tính | `@TinhLe247` |
+| Tài liệu / Kiểm thử | Hoàng Phước Minh | `@Minh976` |
 
 ## Công nghệ
 

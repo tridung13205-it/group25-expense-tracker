@@ -5,10 +5,10 @@
 | Thành viên | Vai trò | Phạm vi chính | Commit dự kiến |
 |---|---|---|---|
 | Bạn | Backend / API | `backend/app/**`, `backend/tests/**` | 2 commit |
-| Thành viên 2 | Frontend | `frontend/**` | 1 commit |
-| Thành viên 3 | Tài liệu / Kiểm thử | `README.md`, `docker-compose.yml`, `scripts/**` | 1 commit |
+| Lê Quốc Tính | Frontend | `frontend/**` | 1 commit |
+| Hoàng Phước Minh | Tài liệu / Kiểm thử | `README.md`, `docker-compose.yml`, `scripts/**` | 1 commit |
 
-## 1. Backend (bạn)
+## 1. Backend — Nguyễn Võ Trí Dũng
 
 **Việc 1 — Khởi tạo repo và code nền**
 
@@ -29,7 +29,7 @@
 
 **Điều kiện xong:** `python -m pytest -q` chạy qua toàn bộ test.
 
-## 2. Frontend (thành viên 2)
+## 2. Frontend — Lê Quốc Tính
 
 - Thêm bộ lọc theo danh mục cho bảng khoản chi.
 - Thêm khu vực thẻ tổng hợp: tổng tiền, số khoản chi, tổng theo danh mục.
@@ -39,7 +39,7 @@
 
 **Điều kiện xong:** mở trang, thêm khoản chi, thấy bảng và thẻ tổng hợp cập nhật đúng.
 
-## 3. Tài liệu / Kiểm thử (thành viên 3)
+## 3. Tài liệu / Kiểm thử — Hoàng Phước Minh
 
 - Hoàn thiện `README.md`: thành viên, cách chạy, cách kiểm thử, cấu trúc.
 - Bổ sung `healthcheck` cho `docker-compose.yml`.
