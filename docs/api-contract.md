@@ -76,7 +76,7 @@ Trang `frontend/index.html` gọi các endpoint sau qua `frontend/app.js` (base 
 
 Các trường dữ liệu đang dùng:
 
-- Khoản chi: `title`, `amount`, `category`, `member_name` (và `member_id` khi gửi `POST`).
+- Khoản chi: `title`, `amount`, `category`, `member_name`, `created_at` (hiển thị mốc thời gian; và `member_id` khi gửi `POST`).
 - Thành viên: `id`, `name` (và `role` khi hiển thị danh sách).
 - Tổng hợp: `total`, `count`, `by_category` với từng phần tử `{category, total, count}`.
 

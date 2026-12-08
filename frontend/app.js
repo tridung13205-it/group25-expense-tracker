@@ -22,6 +22,17 @@ const els = {
 const formatVnd = (value) =>
   new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(value);
 
+const formatDateTime = (value) => {
+  if (!value) return "—";
+  const iso = value.includes("T") ? value : `${value.replace(" ", "T")}Z`;
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("vi-VN", {
+    dateStyle: "short",
+    timeStyle: "short",
+  }).format(date);
+};
+
 function showMessage(text, kind = "ok") {
   els.message.textContent = text;
   els.message.className = `message ${kind}`;
@@ -106,6 +117,7 @@ function renderExpenses(expenses) {
       cell(expense.title),
       cell(expense.category),
       cell(expense.member_name),
+      cell(formatDateTime(expense.created_at)),
       cell(formatVnd(expense.amount), "right"),
     );
     els.rows.append(row);
