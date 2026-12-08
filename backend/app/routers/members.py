@@ -1,0 +1,28 @@
+"""API thành viên nhóm."""
+
+from fastapi import APIRouter
+
+from ..database import db
+from ..schemas import MemberCreate
+
+router = APIRouter(prefix="/api/members", tags=["members"])
+
+
+@router.get("")
+def list_members() -> list[dict]:
+    with db() as conn:
+        rows = conn.execute("SELECT id, name, role FROM members ORDER BY id").fetchall()
+    return [dict(row) for row in rows]
+
+
+@router.post("", status_code=201)
+def create_member(payload: MemberCreate) -> dict:
+    with db() as conn:
+        cursor = conn.execute(
+            "INSERT INTO members (name, role) VALUES (?, ?)",
+            (payload.name.strip(), payload.role.strip()),
+        )
+        row = conn.execute(
+            "SELECT id, name, role FROM members WHERE id = ?", (cursor.lastrowid,)
+        ).fetchone()
+    return dict(row)
