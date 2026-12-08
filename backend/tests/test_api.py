@@ -123,3 +123,36 @@ def test_expense_summary(client, member_id):
     for row in body["by_member"]:
         assert row["total"] == expected_by_member[row["member_id"]]["total"]
         assert row["count"] == expected_by_member[row["member_id"]]["count"]
+
+
+def test_delete_member_cascades_expenses(client):
+    created = client.post("/api/members", json={"name": "Thành viên sẽ xóa"})
+    assert created.status_code == 201
+    member_id = created.json()["id"]
+
+    expense = client.post(
+        "/api/expenses",
+        json={
+            "title": "Chi tiêu sẽ xóa",
+            "amount": 15000,
+            "category": "Kiểm thử",
+            "member_id": member_id,
+        },
+    )
+    assert expense.status_code == 201
+    expense_id = expense.json()["id"]
+
+    deleted = client.delete(f"/api/members/{member_id}")
+    assert deleted.status_code == 204
+
+    members = client.get("/api/members").json()
+    assert all(member["id"] != member_id for member in members)
+
+    expenses = client.get("/api/expenses").json()
+    assert all(item["id"] != expense_id for item in expenses)
+
+
+def test_delete_unknown_member_returns_404(client):
+    response = client.delete("/api/members/999999")
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Không tìm thấy thành viên"
