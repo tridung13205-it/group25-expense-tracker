@@ -88,4 +88,42 @@ Cách xử lý khi chưa có dữ liệu hoặc API lỗi:
 
 ## 6. Kiểm thử
 
-_Chưa cập nhật._ Tài liệu/Kiểm thử sẽ ghi cách chạy kiểm thử tại đây.
+### Kiểm thử tự động với pytest
+
+Tại thư mục `backend`, cài phụ thuộc rồi chạy bộ test:
+
+```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+pip install -r requirements.txt
+python -m pytest -q
+```
+
+Bộ test dùng cơ sở dữ liệu tạm (đặt qua biến môi trường `EXPENSE_DB` trong `backend/conftest.py`) nên không đụng tới `expenses.db` thật. Kết quả mong đợi: toàn bộ test đều pass.
+
+### Smoke test API
+
+Khởi động API ở một terminal:
+
+```bash
+cd backend
+uvicorn app.main:app --port 8000
+```
+
+Ở terminal khác, tại thư mục gốc repo:
+
+```bash
+python scripts/smoke_test.py
+```
+
+Script dùng thư viện chuẩn (`urllib`, `json`, `os`) và lần lượt kiểm tra:
+
+1. `GET /health` trả `status = ok`.
+2. `POST /api/members` tạo thành viên với tên duy nhất (kèm timestamp).
+3. `POST /api/expenses` tạo khoản chi cho thành viên vừa tạo.
+4. `GET /api/expenses/summary` có `total > 0`, `count > 0` và `by_category` không rỗng.
+
+Kết quả mong đợi: các dòng `OK ...` cho từng bước và dòng cuối `PASS`, mã thoát `0`. Nếu lỗi, script in `FAIL: ...` và thoát mã `1`.
+
+Đổi địa chỉ API bằng biến môi trường `API_BASE` (mặc định `http://localhost:8000`).
