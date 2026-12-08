@@ -61,9 +61,38 @@ function renderMembers(members) {
 
   for (const member of members) {
     const item = document.createElement("li");
-    item.textContent = `${member.name} · ${member.role}`;
+
+    const label = document.createElement("span");
+    label.textContent = `${member.name} · ${member.role}`;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "chip-remove";
+    remove.textContent = "×";
+    remove.title = `Xóa ${member.name}`;
+    remove.setAttribute("aria-label", `Xóa ${member.name}`);
+    remove.addEventListener("click", () => deleteMember(member));
+
+    item.append(label, remove);
     els.memberList.append(item);
     els.member.add(new Option(member.name, member.id));
+  }
+}
+
+async function deleteMember(member) {
+  const confirmed = window.confirm(
+    `Xóa thành viên "${member.name}"? Các khoản chi của thành viên này cũng sẽ bị xóa.`,
+  );
+  if (!confirmed) return;
+
+  try {
+    await api(`/api/members/${member.id}`, { method: "DELETE" });
+    await loadMembers();
+    await loadSummary();
+    await loadExpenses(els.filterCategory.value);
+    showMessage("Đã xóa thành viên.");
+  } catch (error) {
+    showMessage(error.message, "error");
   }
 }
 

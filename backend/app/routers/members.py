@@ -1,6 +1,6 @@
 """API thành viên nhóm."""
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 
 from ..database import db
 from ..schemas import MemberCreate
@@ -26,3 +26,11 @@ def create_member(payload: MemberCreate) -> dict:
             "SELECT id, name, role FROM members WHERE id = ?", (cursor.lastrowid,)
         ).fetchone()
     return dict(row)
+
+
+@router.delete("/{member_id}", status_code=204)
+def delete_member(member_id: int) -> None:
+    with db() as conn:
+        cursor = conn.execute("DELETE FROM members WHERE id = ?", (member_id,))
+        if cursor.rowcount == 0:
+            raise HTTPException(status_code=404, detail="Không tìm thấy thành viên")

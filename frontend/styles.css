@@ -76,7 +76,9 @@ button:hover { filter: brightness(1.08); }
 .message.ok { color: #1b6b3a; }
 
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .8rem 0 0; }
-.chips li { background: #eaf2f9; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; font-size: .85rem; }
+.chips li { display: inline-flex; align-items: center; gap: .35rem; background: #eaf2f9; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .45rem .2rem .7rem; font-size: .85rem; }
+.chip-remove { background: transparent; border: none; color: var(--muted); padding: 0 .2rem; font-size: 1rem; line-height: 1; cursor: pointer; }
+.chip-remove:hover { color: #b3261e; filter: none; }
 
 .summary-cards {
   display: grid;

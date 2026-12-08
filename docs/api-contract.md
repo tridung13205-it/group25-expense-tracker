@@ -16,6 +16,7 @@ Mọi phản hồi là JSON. Lỗi có dạng `{"detail": "mô tả"}`.
 |---|---|---|---|---|
 | GET | `/api/members` | Danh sách thành viên | — | `[{id, name, role}]` |
 | POST | `/api/members` | Thêm thành viên | `{name, role?}` | `201 {id, name, role}` |
+| DELETE | `/api/members/{id}` | Xóa thành viên (kèm các khoản chi của họ) | — | `204`, hoặc `404` nếu không có |
 
 ## 3. Khoản chi
 
@@ -67,6 +68,7 @@ Trang `frontend/index.html` gọi các endpoint sau qua `frontend/app.js` (base 
 
 - `GET /api/members` — tải danh sách thành viên.
 - `POST /api/members` — thêm thành viên.
+- `DELETE /api/members/{id}` — xóa thành viên; các khoản chi tương ứng cũng bị xóa theo.
 - `GET /api/expenses` — tải bảng khoản chi.
 - `GET /api/expenses?category=<tên danh mục>` — tải bảng theo bộ lọc; giá trị danh mục được URL-encode.
 - `POST /api/expenses` — thêm khoản chi.
