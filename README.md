@@ -60,6 +60,8 @@ frontend/
   index.html           # giao diện một trang
   styles.css
   app.js               # gọi API và hiển thị
+scripts/
+  smoke_test.py        # kiểm tra nhanh API bằng thư viện chuẩn
 docs/
   DU_AN_DEMO.md        # mô tả dự án
   phan-cong.md         # phân công
