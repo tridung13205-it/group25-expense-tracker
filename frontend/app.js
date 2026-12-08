@@ -12,6 +12,11 @@ const els = {
   message: document.getElementById("message"),
   rows: document.getElementById("expense-rows"),
   empty: document.getElementById("empty"),
+  summaryTotal: document.getElementById("summary-total"),
+  summaryCount: document.getElementById("summary-count"),
+  summaryTop: document.getElementById("summary-top"),
+  summaryCategories: document.getElementById("summary-categories"),
+  filterCategory: document.getElementById("filter-category"),
 };
 
 const formatVnd = (value) =>
@@ -85,14 +90,78 @@ function cell(text, className = "") {
   return td;
 }
 
+function syncFilterOptions(categories) {
+  const current = els.filterCategory.value;
+  const names = categories.map((entry) => entry.category);
+
+  els.filterCategory.replaceChildren();
+  els.filterCategory.add(new Option("Tất cả", ""));
+  for (const name of names) {
+    els.filterCategory.add(new Option(name, name));
+  }
+
+  if (names.includes(current)) {
+    els.filterCategory.value = current;
+  }
+}
+
+function renderSummary(summary) {
+  els.summaryTotal.textContent = formatVnd(summary.total || 0);
+  els.summaryCount.textContent = String(summary.count || 0);
+
+  const categories = summary.by_category || [];
+  els.summaryTop.textContent = categories.length > 0 ? categories[0].category : "—";
+
+  els.summaryCategories.replaceChildren();
+  if (categories.length === 0) {
+    const item = document.createElement("li");
+    item.className = "empty";
+    item.textContent = "Chưa có dữ liệu.";
+    els.summaryCategories.append(item);
+  } else {
+    for (const entry of categories) {
+      const item = document.createElement("li");
+
+      const name = document.createElement("span");
+      name.className = "summary-name";
+      name.textContent = entry.category;
+
+      const amount = document.createElement("span");
+      amount.className = "summary-amount";
+      amount.textContent = formatVnd(entry.total);
+
+      const count = document.createElement("span");
+      count.className = "summary-count";
+      count.textContent = `${entry.count} khoản`;
+
+      item.append(name, amount, count);
+      els.summaryCategories.append(item);
+    }
+  }
+
+  syncFilterOptions(categories);
+}
+
 async function loadMembers() {
   const members = await api("/api/members");
   renderMembers(members);
 }
 
-async function loadExpenses() {
-  const expenses = await api("/api/expenses");
+async function loadExpenses(category = "") {
+  const path = category
+    ? `/api/expenses?category=${encodeURIComponent(category)}`
+    : "/api/expenses";
+  const expenses = await api(path);
   renderExpenses(expenses);
+}
+
+async function loadSummary() {
+  try {
+    const summary = await api("/api/expenses/summary");
+    renderSummary(summary);
+  } catch (error) {
+    showMessage(`Không tải được tổng hợp: ${error.message}`, "error");
+  }
 }
 
 els.memberForm.addEventListener("submit", async (event) => {
@@ -123,8 +192,17 @@ els.expenseForm.addEventListener("submit", async (event) => {
       }),
     });
     els.expenseForm.reset();
-    await loadExpenses();
+    await loadExpenses(els.filterCategory.value);
+    await loadSummary();
     showMessage("Đã thêm khoản chi.");
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+});
+
+els.filterCategory.addEventListener("change", async () => {
+  try {
+    await loadExpenses(els.filterCategory.value);
   } catch (error) {
     showMessage(error.message, "error");
   }
@@ -133,9 +211,16 @@ els.expenseForm.addEventListener("submit", async (event) => {
 async function init() {
   try {
     await loadMembers();
-    await loadExpenses();
   } catch (error) {
-    showMessage(`Không kết nối được API: ${error.message}`, "error");
+    showMessage(`Không tải được thành viên: ${error.message}`, "error");
+  }
+
+  await loadSummary();
+
+  try {
+    await loadExpenses(els.filterCategory.value);
+  } catch (error) {
+    showMessage(`Không tải được khoản chi: ${error.message}`, "error");
   }
 }
 

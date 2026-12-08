@@ -63,7 +63,26 @@ Khi chưa có khoản chi: `total = 0`, `count = 0`, hai mảng rỗng.
 
 ## 5. Ghi chú giao diện
 
-_Chưa cập nhật._ Frontend sẽ ghi các trường dữ liệu đang dùng tại đây.
+Trang `frontend/index.html` gọi các endpoint sau qua `frontend/app.js` (base URL mặc định `http://localhost:8000`):
+
+- `GET /api/members` — tải danh sách thành viên.
+- `POST /api/members` — thêm thành viên.
+- `GET /api/expenses` — tải bảng khoản chi.
+- `GET /api/expenses?category=<tên danh mục>` — tải bảng theo bộ lọc; giá trị danh mục được URL-encode.
+- `POST /api/expenses` — thêm khoản chi.
+- `GET /api/expenses/summary` — tải khu vực thẻ tổng hợp.
+
+Các trường dữ liệu đang dùng:
+
+- Khoản chi: `title`, `amount`, `category`, `member_name` (và `member_id` khi gửi `POST`).
+- Thành viên: `id`, `name` (và `role` khi hiển thị danh sách).
+- Tổng hợp: `total`, `count`, `by_category` với từng phần tử `{category, total, count}`.
+
+Cách xử lý khi chưa có dữ liệu hoặc API lỗi:
+
+- Khi `total = 0`, `count = 0`, `by_category` rỗng: thẻ Tổng chi hiện `0 ₫`, Số khoản chi hiện `0`, Danh mục nhiều nhất hiện `—`, danh sách tổng theo danh mục hiện "Chưa có dữ liệu.".
+- Khi API lỗi, trang hiển thị thông báo lỗi ở khu vực trạng thái và giữ nguyên giao diện, không làm vỡ trang.
+- Bộ lọc danh mục gồm "Tất cả" và các danh mục hiện có trong `by_category`; sau khi thêm khoản chi, bảng và thẻ tổng hợp được tải lại.
 
 ## 6. Kiểm thử
 
